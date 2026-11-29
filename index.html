@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#04070d" />
+<title>极光圣诞树</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#04070d;
+    --ink:#ecf2f6;
+    --gold:#ffd98a;
+    --accent:#ff5964;
+    --ice:#8fd8ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond","Noto Serif SC",serif;touch-action:none}
+  #stage{position:fixed;inset:0;display:block;width:100%;height:100%}
+  .hud{position:fixed;left:0;right:0;bottom:0;padding:0 18px calc(16px + env(safe-area-inset-bottom));
+       display:flex;flex-direction:column;gap:10px;pointer-events:none;z-index:5}
+  .title{position:fixed;top:calc(18px + env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+  .title h1{font-size:clamp(15px,4vw,20px);font-weight:600;letter-spacing:.34em;color:var(--gold);opacity:.9;text-shadow:0 0 22px rgba(255,200,120,.35)}
+  .title p{margin-top:4px;font-size:11px;letter-spacing:.22em;color:rgba(200,220,235,.5)}
+  .panel{align-self:center;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:center;max-width:560px}
+  .btn{appearance:none;border:1px solid rgba(200,225,245,.22);background:rgba(10,20,32,.55);color:var(--ink);
+       border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;letter-spacing:.06em;backdrop-filter:blur(9px);
+       transition:border-color .2s,background .2s,transform .12s;cursor:pointer}
+  .btn:active{transform:scale(.96)}
+  .btn.on{border-color:rgba(255,217,138,.75);background:rgba(255,217,138,.16);color:var(--gold)}
+  .drawer{align-self:center;pointer-events:auto;width:min(560px,100%);background:rgba(8,16,26,.78);border:1px solid rgba(200,225,245,.16);
+          border-radius:16px;padding:14px 16px;backdrop-filter:blur(14px);display:none}
+  .drawer.show{display:block}
+  .row{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:13px;color:rgba(225,235,245,.86)}
+  .row label{flex:0 0 88px;letter-spacing:.04em}
+  .row input[type=range]{flex:1;accent-color:#ffd98a;height:18px}
+  .row .val{flex:0 0 48px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+  .row input[type=color]{width:38px;height:24px;border:none;background:none;padding:0;border-radius:6px}
+  .hint{align-self:center;font-size:11px;letter-spacing:.14em;color:rgba(190,210,225,.42);pointer-events:none}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:20;
+           font-size:13px;letter-spacing:.3em;color:rgba(220,235,245,.6);transition:opacity .8s}
+  #loading.hide{opacity:0;pointer-events:none}
+</style>
+  <script type="module" crossorigin src="./assets/index-DBvqQaNL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CEwr-xBw.js">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="title">
+  <h1>极光圣诞树</h1>
+  <p>AURORA NOEL</p>
+</div>
+<div class="hud">
+  <div class="panel" id="panel">
+    <button class="btn on" data-mode="tree">圣诞树</button>
+    <button class="btn" data-mode="float">星光漂浮</button>
+    <button class="btn" id="togglePanel">布置</button>
+    <button class="btn" id="toggleLite">低配</button>
+  </div>
+  <div class="drawer" id="drawer">
+    <div class="row"><label>粒子数</label><input id="pCount" type="range" min="1000" max="10000" step="500" value="6000"><span class="val" id="vCount">6000</span></div>
+    <div class="row"><label>主色</label><input id="pMain" type="color" value="#ffd98a"><span class="val"></span></div>
+    <div class="row"><label>点缀色</label><input id="pAccent" type="color" value="#ff5964"><span class="val"></span></div>
+    <div class="row"><label>礼盒</label><input id="pGift" type="range" min="0" max="600" step="10" value="220"><span class="val" id="vGift">220</span></div>
+    <div class="row"><label>彩球</label><input id="pBall" type="range" min="0" max="600" step="10" value="220"><span class="val" id="vBall">220</span></div>
+  </div>
+  <div class="hint" id="hint">拖动旋转 · 双指/滚轮缩放 · 按住绽放</div>
+</div>
+<div id="loading">LOADING</div>
+</body>
+</html>
